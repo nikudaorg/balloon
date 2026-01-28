@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --sky-dark: #0a0e27;
+  --sky-mid: #1a1f4e;
+  --stratosphere: #2d1b69;
+  --sun-orange: #ff6b35;
+  --sun-yellow: #ffc857;
+  --sun-glow: #fff3cd;
+  --charcoal: #1a1a1a;
+  --text-light: #e8e8e8;
+  --text-muted: #a0a0b0;
+  --card-bg: rgba(255,255,255,0.03);
+  --card-border: rgba(255,255,255,0.08);
+}
+
+@theme inline {
+  --color-sky-dark: var(--sky-dark);
+  --color-sky-mid: var(--sky-mid);
+  --color-stratosphere: var(--stratosphere);
+  --color-sun-orange: var(--sun-orange);
+  --color-sun-yellow: var(--sun-yellow);
+  --color-sun-glow: var(--sun-glow);
+  --color-charcoal: var(--charcoal);
+  --color-text-light: var(--text-light);
+  --color-text-muted: var(--text-muted);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--sky-dark);
+  color: var(--text-light);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+/* Gradient background */
+.gradient-bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--sky-dark) 0%,
+    var(--sky-mid) 30%,
+    var(--stratosphere) 60%,
+    #1a0a2e 100%
+  );
+  z-index: -2;
+}
+
+/* Stars container */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* Card styles */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+}
+
+.card-hover {
+  transition: all 0.3s;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  border-color: var(--sun-orange);
+}
+
+/* Step accordion */
+.step-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0 1.5rem;
+}
+
+.step-open .step-body {
+  max-height: 2000px;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.step-open .toggle-icon {
+  transform: rotate(180deg);
+}
+
+/* Tip and warning boxes */
+.tip-box {
+  background: rgba(255,200,87,0.1);
+  border-left: 3px solid var(--sun-yellow);
+  padding: 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1rem 0;
+}
+
+.warning-box {
+  background: rgba(255,107,53,0.1);
+  border-left: 3px solid var(--sun-orange);
+  padding: 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1rem 0;
+}
+
+/* Formula box */
+.formula-box {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+/* Price tag gradient */
+.price-gradient {
+  background: linear-gradient(135deg, var(--sun-orange), var(--sun-yellow));
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, var(--sun-glow) 0%, var(--sun-yellow) 50%, var(--sun-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sky-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stratosphere);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sun-orange);
+}
